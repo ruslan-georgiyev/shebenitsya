@@ -14,6 +14,8 @@ import game.service.RandomAttemptLimit;
 import game.service.SimpleAiPlayer;
 import game.service.StandardWordleRules;
 import java.util.Scanner;
+import game.interfaces.MakePlayer;
+import game.service.ConsoleMakePlayer;
 
 public class Main {
     public static void main(String[] args) {
@@ -25,18 +27,8 @@ public class Main {
         GameBoard board = new DefaultGameBoard(rules);
         GameView view = new ConsoleGameView();
 
-        System.out.println("Хто грає? 1 - людина, 2 - комп'ютер");
-        String choice = "1";
-        if(scanner.hasNextLine()){
-            choice = scanner.nextLine().trim();
-        }
-
-        Player player;
-        if (choice.equals("2")) {
-            player = new SimpleAiPlayer(dictionary, rules);
-        } else {
-            player = new ConsoleHumanPlayer(scanner);
-        }
+        MakePlayer playerMaker = new ConsoleMakePlayer(scanner,dictionary,rules);
+        Player player = playerMaker.createPlayer();
 
         GameController controller = new GameController(dictionary, attemptLimit, rules, board, player, view);
         controller.run();
